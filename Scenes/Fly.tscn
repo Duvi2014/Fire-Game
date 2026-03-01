@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://5r0pxhojqcm4"]
+
+[ext_resource type="Script" uid="uid://bkadmj53y7soc" path="res://Scripts/fly.gd" id="1_2xxsi"]
+[ext_resource type="Texture2D" uid="uid://4tie0r4oi8q1" path="res://individual_sheets/Enemies/Mosca sprite sheet.png" id="1_3rutm"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2xxsi"]
+atlas = ExtResource("1_3rutm")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0l4br"]
+atlas = ExtResource("1_3rutm")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lapcx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2xxsi")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0l4br")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_t4cae"]
+size = Vector2(47, 28.25)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xxsi"]
+size = Vector2(46, 9)
+
+[node name="Fly" type="Node2D" unique_id=411007254]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_2xxsi")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=946470271]
+position = Vector2(0, -1.4285715)
+scale = Vector2(0.59486604, 0.59486604)
+sprite_frames = SubResource("SpriteFrames_lapcx")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.6363365
+
+[node name="Area2D" type="Area2D" parent="." unique_id=254303983]
+scale = Vector2(0.7, 0.7)
+
+[node name="Bottom Fly" type="CollisionShape2D" parent="Area2D" unique_id=596990003]
+position = Vector2(0.5, 7.125)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("RectangleShape2D_t4cae")
+debug_color = Color(0, 0.596948, 0.7191426, 0.41960785)
+
+[node name="Area2D 2" type="Area2D" parent="." unique_id=464742406]
+scale = Vector2(0.7, 0.7)
+
+[node name="Top Fly" type="CollisionShape2D" parent="Area2D 2" unique_id=935183520]
+position = Vector2(1, -20.5)
+scale = Vector2(0.7, 0.7)
+shape = SubResource("RectangleShape2D_2xxsi")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D 2" to="." method="_on_area_2d_2_body_entered"]
